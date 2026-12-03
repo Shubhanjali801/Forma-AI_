@@ -1,3 +1,4 @@
+import { API_BASE } from "../config";
 import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -638,7 +639,7 @@ function AIInput() {
 
       // Step 2: Call the backend AI service
       const response = await fetch(
-        "http://localhost:5000/api/ai/generate",
+        `${API_BASE}/ai/generate`,
         {
           method: "POST",
           headers: {
