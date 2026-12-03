@@ -1,3 +1,4 @@
+import { API_BASE } from "../config";
 import React, {
   useEffect,
   useState,
@@ -428,8 +429,8 @@ const handleSaveProgress = async () => {
         : null);
 
     const url = savedId
-      ? `http://localhost:5000/api/submissions/${savedId}/draft`
-      : "http://localhost:5000/api/submissions/draft";
+      ? `${API_BASE}/submissions/${savedId}/draft`
+      : `${API_BASE}/submissions/draft`;
 
     const response = await fetch(url, {
       method: savedId ? "PUT" : "POST",
@@ -490,7 +491,7 @@ useEffect(() => {
   const resumeDraft = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/submissions/${savedId}`
+        `${API_BASE}/submissions/${savedId}`
       );
 
       if (!response.ok) {
@@ -650,7 +651,7 @@ const missingRequiredFields = useMemo(() => {
         );
       }
       const response = await fetch(
-        `http://localhost:5000/api/forms/${encodeURIComponent(
+        `${API_BASE}/forms/${encodeURIComponent(
           formIdentifier
         )}/submit`,
         {
@@ -725,7 +726,7 @@ setSubmitNotice("Submitted directly to backend MongoDB successfully!");
           JSON.stringify(localList.slice(0, 50))
         );
         setSubmittedData(cleanData);
-        setSubmitNotice("Notice: Backend server (http://localhost:5000) was unreachable. Submission recorded locally in offline mode!");
+        setSubmitNotice("Notice: Backend server was unreachable. Submission recorded locally in offline mode!");
         if (onSubmitSuccess) {
           onSubmitSuccess(cleanData);
         }
