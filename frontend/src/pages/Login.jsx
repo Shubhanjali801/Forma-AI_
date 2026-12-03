@@ -1,3 +1,4 @@
+import { API_BASE } from "../config";
 
 import React, { useState } from "react";
 import {
@@ -95,7 +96,7 @@ const Login = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/google",
+        `${API_BASE}/auth/google`,
         {
           method: "POST",
           headers: {
