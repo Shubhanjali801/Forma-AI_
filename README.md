@@ -67,6 +67,28 @@ Open <http://localhost:3000>. The API health check is at <http://localhost:5000/
 
 For AI features, install and start Ollama, download the configured model (`qwen3.5:4b` by default), and ensure the backend can reach its Ollama endpoint. For Google sign-in, set `GOOGLE_CLIENT_ID` in the backend environment and `VITE_GOOGLE_CLIENT_ID` for the frontend build.
 
+## Deploy on Railway
+
+Connect this repository to two Railway services and set their root directories
+to `/backend` and `/frontend`. Railway detects the Dockerfile in each directory.
+Add a MongoDB service and set these Railway variables:
+
+- Backend: `MONGO_URI` (the MongoDB service's `MONGO_URL`) and, if using
+  Google sign-in, `GOOGLE_CLIENT_ID`.
+- Frontend: `VITE_API_URL` (the backend's public HTTPS URL ending in `/api`)
+  and, if using Google sign-in, `VITE_GOOGLE_CLIENT_ID`. These are build-time
+  variables, so rebuild the frontend after changing them.
+
+Generate public domains for both services. The frontend image listens on
+`PORT` (default `8080`) and supports React Router page refreshes.
+
+Before deploying, update the backend CORS allowlist for the frontend domain
+and replace the hard-coded localhost API URLs in the frontend. The backend
+currently does not enforce authentication on form and submission routes; do not
+use it for sensitive data until access control is implemented. AI features
+also require a reachable Ollama server configured with `OLLAMA_BASE_URL` and
+the desired `OLLAMA_MODEL`.
+
 ## Run with Docker Compose
 
 The Compose stack builds the frontend and backend, starts MongoDB, and serves the app through Caddy over HTTPS. Caddy requires a domain name that resolves to this machine.
